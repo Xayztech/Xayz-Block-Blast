@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Block Blast Xayz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f0f1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="game-container">
+        <div class="header">
+            <div class="score-board">
+                <span>Skor: <b id="score">0</b></span>
+                <span>Best: <b id="highScore">0</b></span>
+            </div>
+            <button id="resetBtn" onclick="resetGame()">Reset</button>
+        </div>
+
+        <div class="grid-board" id="gridBoard"></div>
+
+        <div class="shape-container" id="shapeContainer"></div>
+        
+        <div id="message" class="message">SAPU BERSIH!</div>
+    </div>
+
+    <div id="installPopup" class="modal-overlay hidden">
+        <div class="glass-card">
+            <div class="glow-icon">🚀</div>
+            <h2>Install Game Ini?</h2>
+            <p>Mainkan <b>OFFLINE</b> tanpa internet!</p>
+            <p class="system-info" id="sysInfo">Mendeteksi sistem...</p>
+            <p class="note">Skor kamu tersimpan otomatis selamanya.</p>
+            
+            <div class="btn-group">
+                <button id="btnInstall" class="btn-neon">INSTALL SEKARANG</button>
+                <button id="btnClosePopup" class="btn-outline">Nanti Saja</button>
+            </div>
+            <small class="footer-note">
+                *Jika tombol tidak bereaksi, gunakan menu browser "Add to Home Screen".
+            </small>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js')
+            .then(() => console.log("Service Worker Aktif (Offline Ready)"))
+            .catch(err => console.error("Gagal SW", err));
+        }
+    </script>
+</body>
+</html>
